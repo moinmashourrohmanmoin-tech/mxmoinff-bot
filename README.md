@@ -24,27 +24,53 @@ cd ~ && gh repo clone moinmashourrohmanmoin-tech/mxmoinff-bot && cd mxmoinff-bot
 
 Telegram-এ @BotFather খুলে /newbot লিখুন, নাম ও username দিন, token copy করুন।
 
+## Firebase তৈরি
+
+1. https://console.firebase.google.com খুলে Add project, নাম দিন, Create project।
+2. বামে Build > Realtime Database > Create Database > Start in locked mode > Enable।
+3. Rules ট্যাবে নিচের rules বসিয়ে Publish করুন:
+
+```json
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "sessions": {".read": true, ".write": true},
+    "user_tasks": {".read": true, ".write": true},
+    "terminals": {".read": true, ".write": true},
+    "manager_events": {".read": true, ".write": true},
+    "bot_users": {".read": true, ".write": true},
+    "user_access": {".read": true, ".write": true},
+    "admin_settings": {".read": "auth != null", ".write": "auth != null"},
+    "passkeys": {".read": "auth != null", ".write": "auth != null"}
+  }
+}
+```
+
+4. Database URL copy করে bot code-এ নিজের Firebase RTDB URL বসান।
+
+## AI Studio দিয়ে নতুন Admin Panel
+
+AI Studio-তে নতুন project খুলে এই prompt দিন:
+
+```text
+MXMOINFF_AI_PRO-এর জন্য নিরাপদ Admin Panel বানাও।
+1. /admin খুললে Admin Panel আসবে, Firebase Gmail login লাগবে।
+2. License key create, delete, block, unblock করা যাবে, key hashed থাকবে।
+3. Live session list: Platform, Status, Name, Username, Telegram ID, Chat ID, masked Account Number, Balance, Target Profit, Step, Wins/Losses, Worker, Started, Last Active।
+4. Account Number masked দেখাবে, যেমন 131****268। Account password: Hidden - not stored।
+5. প্রত্যেক user-এর Block, Unblock, Delete, Stop Trading বাটন থাকবে।
+6. Homepage-এ শুধু bot info আর @mxmoinff থাকবে, API/code/admin link থাকবে না।
+7. Bot sync-এর জন্য /api/bot/session, /api/bot/control, /api/bot/ack route থাকবে, BOT_SYNC_SECRET env দিয়ে check হবে।
+কিছু বদলাবে না, শুধু এটাই বানাও।
+```
+
+Env-এ BOT_SYNC_SECRET নিজের বানানো secret বসিয়ে Publish করুন।
+
 ## Bot চালানো
 
 ```bash
 python run_bot.py
 ```
 
-BOT_TOKEN prompt এলে নিজের token দিন। Token/password GitHub-এ দেবেন না।
-
-## Firebase setup
-
-1. Firebase Console-এ নতুন project বানান।
-2. Realtime Database চালু করুন।
-3. Rules-এ sessions, user_tasks, terminals, manager_events, bot_users, user_access read/write true দিন; admin_settings ও passkeys auth != null রাখুন।
-4. Bot code-এ নিজের Firebase RTDB URL বসান।
-
-## AI Studio দিয়ে নতুন Admin Panel
-
-1. AI Studio-তে নতুন project খুলুন।
-2. Admin Panel বানাতে বলুন: Gmail login, license key create/delete/block/unblock, live session list।
-3. Env-এ BOT_SYNC_SECRET নিজের বানানো secret বসিয়ে Publish করুন।
-4. Termux-এ bot চালানোর সময় BOT_SYNC_SECRET prompt-এ একই secret দিন।
-5. Admin Panel: https://mxmoinff-ai-wingo-30s-1.ai.studio/admin
-
-Secret/token/password GitHub-এ দেবেন না।
+BOT_TOKEN prompt এলে নিজের token দিন, BOT_SYNC_SECRET prompt-এ Admin Panel-এর একই secret দিন। Token/password/secret GitHub-এ দেবেন না।
