@@ -1,0 +1,4 @@
+.env
+live_link.txt
+__pycache__/
+*.zip
