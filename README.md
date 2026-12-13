@@ -74,3 +74,26 @@ python run_bot.py
 ```
 
 BOT_TOKEN prompt এলে নিজের token দিন, BOT_SYNC_SECRET prompt-এ Admin Panel-এর একই secret দিন। Token/password/secret GitHub-এ দেবেন না।
+
+## নতুন সব setup করে নতুন bot চালানো (শুরু থেকে শেষ)
+
+1. নতুন Telegram bot token নিন: @BotFather > /newbot > নাম > username > token copy।
+2. নতুন Firebase project + Realtime Database + উপরের rules Publish করুন, Database URL copy করুন।
+3. AI Studio prompt দিয়ে নতুন Admin Panel বানিয়ে BOT_SYNC_SECRET বসিয়ে Publish করুন।
+4. Termux-এ install + clone করুন (উপরের command)।
+5. নিজের Firebase URL বসান:
+
+```bash
+export FIREBASE_RTDB_URL="https://আপনার-project-default-rtdb.firebaseio.com"
+```
+
+6. Bot চালান:
+
+```bash
+cd ~/mxmoinff-bot && python run_bot.py
+```
+
+7. BOT_TOKEN prompt-এ নতুন token, BOT_SYNC_SECRET prompt-এ Admin Panel-এর secret দিন।
+8. Log-এ MANAGER ACTIVE, WORKER ACTIVE, Admin Panel sync=ON দেখুন।
+9. Telegram-এ নিজের bot খুলে /start দিন, platform বেছে নম্বর/password দিয়ে login করুন।
+10. TARGET আর STEPS দিয়ে START করুন। Target পূর্ণ হলে bot AUTO STOP হবে।
