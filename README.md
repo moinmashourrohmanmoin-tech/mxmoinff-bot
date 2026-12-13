@@ -20,6 +20,10 @@ gh auth login
 cd ~ && gh repo clone moinmashourrohmanmoin-tech/mxmoinff-bot && cd mxmoinff-bot
 ```
 
+## নতুন Telegram bot token
+
+Telegram-এ @BotFather খুলে /newbot লিখুন, নাম ও username দিন, token copy করুন।
+
 ## Bot চালানো
 
 ```bash
